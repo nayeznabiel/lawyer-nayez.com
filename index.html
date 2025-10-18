@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحامي/ - متخصص في القانون المدني</title>
+    <style>
+        /* الأساسيات */
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light: #f7fafc;
+            --dark: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        .logo img {
+            height: 50px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.9)), url('https://via.placeholder.com/1920x800');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e6c12e;
+            transform: translateY(-3px);
+        }
+        
+        /* الأقسام */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        /* التخصصات */
+        .specialties {
+            background-color: white;
+        }
+        
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .specialty-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        
+        .specialty-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .specialty-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .specialty-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* السيرة الذاتية */
+        .bio-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .bio-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bio-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .bio-text h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .bio-text ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .bio-text ul li {
+            margin-bottom: 10px;
+            padding-right: 20px;
+            position: relative;
+        }
+        
+        .bio-text ul li:before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        
+        /* أعمال بارزة */
+        .cases {
+            background-color: white;
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .case-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .case-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .case-card:hover .case-image img {
+            transform: scale(1.1);
+        }
+        
+        .case-content {
+            padding: 20px;
+        }
+        
+        .case-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* التواصل */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a5568;
+            color: #cbd5e0;
+            font-size: 0.9rem;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .bio-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .specialties-grid,
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>المحامي/ [اسمك]</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#specialties">التخصصات</a></li>
+                        <li><a href="#bio">السيرة الذاتية</a></li>
+                        <li><a href="#cases">أعمال بارزة</a></li>
+                        <li><a href="#contact">اتصل بي</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>المحامي/ [اسمك]</h2>
+            <p>محامٍ متخصص في القانون المدني، مقيد بنقابة المحامين. نقدم استشارات قانونية متخصصة وتمثيل قانوني محترف لحماية حقوقكم وتحقيق العدالة.</p>
+            <a href="#contact" class="btn">احصل على استشارة قانونية</a>
+        </div>
+    </section>
+
+    <!-- التخصصات -->
+    <section class="specialties" id="specialties">
+        <div class="container">
+            <h2 class="section-title">التخصصات القانونية</h2>
+            <div class="specialties-grid">
+                <div class="specialty-card">
+                    <div class="specialty-icon">⚖️</div>
+                    <h3>قانون العقود</h3>
+                    <p>صياغة ومراجعة العقود بكافة أنواعها، وتسوية النزاعات العقدية، وحماية حقوق الأطراف المتعاقدة.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">🏠</div>
+                    <h3>قانون الملكية</h3>
+                    <p>تسجيل وحماية حقوق الملكية، وتسوية النزاعات العقارية، وقضايا التملك والانتفاع.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">💼</div>
+                    <h3>قانون الأعمال</h3>
+                    <p>تأسيس الشركات، والمنازعات التجارية، وحقوق الملكية الفكرية، والالتزامات التجارية.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">👨‍👩‍👧‍👦</div>
+                    <h3>قانون الأسرة</h3>
+                    <p>قضايا الأحوال الشخصية، والميراث، والوصية، والوصاية، والنفقة، وحقوق الطفل.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">🚗</div>
+                    <h3>قانون المرور والتعويضات</h3>
+                    <p>قضايا حوادث المرور، والمطالبة بالتعويضات، وحقوق المتضررين، والدفاع عن المتهمين.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">📝</div>
+                    <h3>قانون المستهلك</h3>
+                    <p>حماية حقوق المستهلك، ومكافحة الغش التجاري، والدفاع عن المتضررين من الممارسات غير العادلة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- السيرة الذاتية -->
+    <section class="bio" id="bio">
+        <div class="container">
+            <h2 class="section-title">السيرة الذاتية</h2>
+            <div class="bio-content">
+                <div class="bio-image">
+                    <img src="https://via.placeholder.com/400x500" alt="صورة المحامي">
+                </div>
+                <div class="bio-text">
+                    <h3>المحامي/ [اسمك]</h3>
+                    <p>محامٍ متخصص في القانون المدني، حاصل على ترخيص مزاولة المهنة ومقيد بنقابة المحامين. أمتلك خبرة واسعة في مجال المحاماة والاستشارات القانونية، وأعمل على تقديم خدمات قانونية متميزة تلبي احتياجات العملاء وتحقق العدالة.</p>
+                    
+                    <h4>المؤهلات العلمية:</h4>
+                    <ul>
+                        <li>بكالوريوس الحقوق - جامعة [اسم الجامعة] - [السنة]</li>
+                        <li>دبلوم في القانون المدني - [اسم المؤسسة] - [السنة]</li>
+                        <li>دورات متخصصة في [مجالات التخصص]</li>
+                    </ul>
+                    
+                    <h4>العضويات المهنية:</h4>
+                    <ul>
+                        <li>عضو نقابة المحامين - رقم القيد: [رقم القيد]</li>
+                        <li>عضو [أي جمعيات أو منظمات قانونية أخرى]</li>
+                    </ul>
+                    
+                    <h4>اللغات:</h4>
+                    <ul>
+                        <li>العربية (اللغة الأم)</li>
+                        <li>الإنجليزية (ممتاز)</li>
+                        <li>[أي لغة أخرى]</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أعمال بارزة -->
+    <section class="cases" id="cases">
+        <div class="container">
+            <h2 class="section-title">أعمال بارزة</h2>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-image">
+                        <img src="https://via.placeholder.com/400x250" alt="قضية بارزة">
+                    </div>
+                    <div class="case-content">
+                        <h3>قضية تعويض عن ضرر مادي</h3>
+                        <p>تم الحصول على تعويض قدره [المبلغ] لعميل تعرض لضرر مادي نتيجة إهمال طرف آخر.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">
+                        <img src="https://via.placeholder.com/400x250" alt="قضية بارزة">
+                    </div>
+                    <div class="case-content">
+                        <h3>قضية بطلان عقد</h3>
+                        <p>الحكم ببطلان عقد بيع عقار بسبب عيوب في الإيجاب والقبول، وحماية حقوق العميل.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">
+                        <img src="https://via.placeholder.com/400x250" alt="قضية بارزة">
+                    </div>
+                    <div class="case-content">
+                        <h3>قضية نفقة</h3>
+                        <p>الحصول على حكم بنفقة مناسبة لعميلة وحضانة أطفالها بعد نزاع أسري طويل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التواصل -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بي</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>[عنوان المكتب]</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>[رقم الهاتف]</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>[البريد الإلكتروني]</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <h4>ساعات العمل</h4>
+                            <p>الأحد - الخميس: 9 ص - 5 م<br>الجمعة والسبت: مغلق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="الاسم الكامل" required>
+                        <input type="email" placeholder="البريد الإلكتروني" required>
+                        <input type="tel" placeholder="رقم الهاتف">
+                        <textarea placeholder="تفاصيل القضية أو الاستشارة" required></textarea>
+                        <button type="submit" class="btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن المحامي</h3>
+                    <p>محامٍ متخصص في القانون المدني، مقيد بنقابة المحامين. نقدم استشارات قانونية متخصصة وتمثيل قانوني محترف.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#specialties">التخصصات</a></li>
+                        <li><a href="#bio">السيرة الذاتية</a></li>
+                        <li><a href="#cases">أعمال بارزة</a></li>
+                        <li><a href="#contact">اتصل بي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">الاستشارات القانونية</a></li>
+                        <li><a href="#">صياغة العقود</a></li>
+                        <li><a href="#">التمثيل القضائي</a></li>
+                        <li><a href="#">التفاوض والتسوية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 المحامي/ [اسمك]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تنعيم التمرير للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
